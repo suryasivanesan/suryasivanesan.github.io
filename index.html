@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surya S | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://kit.fontawesome.com/a2e0e6d6a5.js" crossorigin="anonymous"></script>
+<style>
+/* ===== Reset ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+body { background:#d0f0c0; color:#1b1b2f; line-height:1.6; scroll-behavior:smooth; overflow-x:hidden; }
+
+/* ===== Hero Section ===== */
+header {
+  position: relative;
+  width: 100%;
+  min-height: 70vh;  /* Reduced from 100vh to 70vh */
+  max-height: 800px; /* Optional: cap maximum height */
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; color:#fff;
+  background: linear-gradient(135deg,#2ecc71,#27ae60);
+  overflow:hidden;
+}
+header::before {
+  content:"";
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  background: url('https://images.unsplash.com/photo-1529257414779-19600c0d564c?auto=format&fit=crop&w=1950&q=80') no-repeat center/cover;
+  opacity:0.1; z-index:0;
+}
+header img { 
+  width:150px; height:150px; border-radius:50%; border:4px solid #fff; margin-bottom:15px;
+  transition:0.5s; z-index:1; position:relative;
+}
+header img:hover { transform: scale(1.15) rotate(5deg); }
+header h1 { font-size:3rem; margin-bottom:10px; z-index:1; position:relative; }
+header p { font-size:1.2rem; opacity:0.85; margin-bottom:5px; z-index:1; position:relative; }
+
+/* ===== Resume Button ===== */
+.resume-btn {
+  display:inline-block; margin-top:20px;
+  background: linear-gradient(135deg,#f1c40f,#f39c12); /* Yellow-Green */
+  padding:14px 28px; border-radius:35px;
+  font-weight:600; color:#1b1b2f; font-size:1rem; text-decoration:none;
+  box-shadow: 0 4px 20px rgba(241,196,15,0.5), 0 0 15px rgba(255,255,255,0.3);
+  animation: pulse 1.2s infinite, glow 2s infinite alternate;
+  z-index:1;
+}
+.resume-btn:hover { transform: scale(1.1); box-shadow:0 6px 25px rgba(241,196,15,0.7); }
+
+@keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+@keyframes glow { 0%{box-shadow:0 0 15px rgba(241,196,15,0.5);} 100%{box-shadow:0 0 30px rgba(255,255,255,0.7);} }
+.typing { border-right:3px solid #fff; display:inline-block; white-space:nowrap; overflow:hidden; }
+
+/* ===== Navigation ===== */
+nav {
+  position: sticky; top:0; background:#27ae60; display:flex; justify-content:center;
+  gap:25px; padding:15px 0; border-bottom:3px solid #2ecc71; z-index:1000;
+}
+nav a { color:#fff; text-decoration:none; font-weight:500; transition:0.3s; }
+nav a:hover, nav a.active { color:#dfffd6; }
+
+/* ===== Sections ===== */
+section {
+  max-width:1000px; margin:80px auto; padding:40px;
+  background:#fff; border-radius:20px; box-shadow:0 8px 25px rgba(0,0,0,0.08);
+  opacity:0; transform:translateY(30px); transition:0.8s ease-out;
+}
+section.show { opacity:1; transform:translateY(0); }
+section h2 { color:#27ae60; border-left:6px solid #2ecc71; padding-left:12px; margin-bottom:25px; font-size:1.9rem; }
+section p, section ul { margin-bottom:15px; font-size:1rem; }
+section ul { padding-left:25px; list-style-type: none; }
+section ul li::before { content:"✔"; margin-right:8px; color:#27ae60; }
+
+/* ===== Skills ===== */
+.skills-list { display:flex; flex-wrap:wrap; gap:15px; }
+.skill { flex:1 1 100px; padding:10px 20px; border-radius:25px; background:#d0f0c0; font-weight:500; color:#145a32; text-align:center; transition:0.3s; }
+.skill:hover { transform:scale(1.05); background:#a3e4d7; }
+
+/* ===== Projects ===== */
+.project-card {
+  background:#f7f9fc; padding:20px; border-radius:20px; box-shadow:0 4px 15px rgba(0,0,0,0.05);
+  transition:0.3s; margin-bottom:20px;
+}
+.project-card:hover { transform:translateY(-5px) scale(1.02); box-shadow:0 6px 25px rgba(0,0,0,0.1); }
+.tech-badge { display:inline-block; background:#27ae60; color:#fff; padding:5px 12px; border-radius:15px; margin:3px; font-size:0.8rem; }
+
+/* ===== Internships ===== */
+.internship { margin-bottom:25px; }
+.internship h3 { color:#2ecc71; margin-bottom:10px; }
+.hidden-points { display:none; }
+.read-more-btn {
+  display:inline-block; margin-top:10px; padding:6px 18px;
+  background: linear-gradient(135deg,#16a085,#1abc9c); /* Darker Green */
+  color:#fff; border-radius:20px; cursor:pointer; transition:0.3s; font-size:0.9rem;
+}
+.read-more-btn:hover { background: linear-gradient(135deg,#1abc9c,#16a085); transform:scale(1.05); }
+
+/* ===== Contact Section ===== */
+.contact-links {
+  display:flex; flex-direction:column; gap:12px; font-size:1.1rem; font-weight:500;
+}
+.contact-links a {
+  text-decoration:none; 
+  color:#145a32; 
+  transition:0.3s; 
+  position:relative;
+  display:inline-flex; 
+  align-items:center; 
+  gap:8px; /* space between emoji and text */
+  font-weight:500; 
+  font-size:1.1rem;
+}
+.contact-links a::after {
+  content:'';
+  position:absolute; 
+  left:0; 
+  bottom:-2px; 
+  width:0; 
+  height:2px;
+  background:#27ae60; 
+  transition:0.3s;
+}
+.contact-links a:hover::after { width:100%; }
+.contact-links a:hover { color:#27ae60; }
+
+
+/* ===== Footer ===== */
+footer { text-align:center; padding:25px; background:#27ae60; color:#fff; border-radius:20px 20px 0 0; margin-top:50px; }
+
+/* ===== Media ===== */
+@media(max-width:768px){ header h1{font-size:2.5rem;} section{margin:30px 20px;padding:25px;} .skills-list{gap:10px;} }
+
+</style>
+</head>
+<body>
+
+<header>
+  <img src="Surya Passport Size Photo2.jpg" alt="Profile Photo">
+  <h1>Surya S</h1>
+  <p class="typing" id="roles"></p>
+  <p>Muthayammal Engineering College</p>
+  <a href="SuryaS_Resume.pdf" download class="resume-btn"><i class="fas fa-file-download"></i> 💼 Download Resume</a>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#project">Project</a>
+  <a href="#internships">Internships</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+  <h2><i class="fas fa-user"></i> About Me</h2>
+  <p>Enthusiastic engineering student passionate about <strong>Cyber Security, Software Development, and Web Technologies.</strong> I enjoy building secure, interactive applications and exploring modern technologies to enhance system security and performance.</p>
+</section>
+
+<section id="skills">
+  <h2><i class="fas fa-code"></i> Technical Skills</h2>
+  <div class="skills-list">
+    <span class="skill">Python</span>
+    <span class="skill">C++</span>
+    <span class="skill">Java</span>
+    <span class="skill">MySQL</span>
+    <span class="skill">HTML</span>
+    <span class="skill">CSS</span>
+  </div>
+</section>
+
+<section id="project">
+  <h2><i class="fas fa-project-diagram"></i> Projects</h2>
+  <div class="project-card">
+    <h3>Online Voting System using C#</h3>
+    <p>Secure online voting platform using C# to prevent fake or duplicate votes via real-time authentication and encryption.</p>
+    <div>
+      <span class="tech-badge">C#</span>
+      <span class="tech-badge">SQL</span>
+      <span class="tech-badge">Encryption</span>
+    </div>
+  </div>
+</section>
+
+<section id="internships">
+  <h2><i class="fas fa-briefcase"></i> Internship Experience</h2>
+  <div class="internship">
+    <h3>CodeAlpha – Cyber Security Intern</h3>
+    <ul>
+      <li>Learned and applied core cybersecurity concepts including network security, ethical hacking, and vulnerability assessment.</li>
+      <li class="hidden-points">Conducted penetration testing on simulated systems to identify and mitigate potential threats.</li>
+    </ul>
+    <button class="read-more-btn" onclick="togglePoints(this)">Read More</button>
+  </div>
+  <div class="internship">
+    <h3>AICL – Cyber Security Intern</h3>
+    <ul>
+      <li>Focused on network and system security fundamentals.</li>
+      <li class="hidden-points">Assisted in identifying and mitigating security vulnerabilities in test environments.</li>
+    </ul>
+    <button class="read-more-btn" onclick="togglePoints(this)">Read More</button>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>📧 Contact</h2>
+  <div class="contact-links">
+    <a href="mailto:suryasivanesan14@gmail.com">✉️ Email</a>
+    <a href="https://www.linkedin.com/in/surya-s-15285a260" target="_blank">🔗 LinkedIn</a>
+    <a href="https://github.com/suryasivanesan" target="_blank">🐱 GitHub</a>
+  </div>
+</section>
+
+
+<footer>
+  <p>© 2025 Surya S | Portfolio Website</p>
+</footer>
+
+<script>
+// Read More toggle
+function togglePoints(btn){
+  const points = btn.previousElementSibling.querySelectorAll('.hidden-points');
+  points.forEach(p => p.style.display = p.style.display === 'list-item' ? 'none' : 'list-item');
+  btn.textContent = btn.textContent === 'Read More' ? 'Read Less' : 'Read More';
+}
+
+// Typing roles
+const roles = ["Web Developer", "Cyber Security Enthusiast", "App Developer"];
+let i = 0, j = 0, currentRole = "", isDeleting = false;
+const roleElement = document.getElementById("roles");
+function typeRole() {
+  currentRole = roles[i];
+  if(isDeleting){ roleElement.textContent = currentRole.substring(0, j--); }
+  else { roleElement.textContent = currentRole.substring(0, j++); }
+  if(!isDeleting && j===currentRole.length+1){ isDeleting=true; setTimeout(typeRole,1000); return; }
+  if(isDeleting && j===0){ isDeleting=false; i=(i+1)%roles.length; setTimeout(typeRole,500); return; }
+  setTimeout(typeRole,200);
+}
+typeRole();
+
+// Fade-in on scroll
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll',()=>{
+  sections.forEach(section=>{
+    const top = section.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){ section.classList.add('show'); }
+  });
+});
+
+// Active nav highlight
+const navLinks = document.querySelectorAll('nav a');
+window.addEventListener('scroll',()=>{
+  let fromTop = window.scrollY + 150;
+  navLinks.forEach(link=>{
+    const section = document.querySelector(link.hash);
+    if(section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop){
+      navLinks.forEach(l=>l.classList.remove('active'));
+      link.classList.add('active');
+    }
+  });
+});
+</script>
+</body>
+</html>
